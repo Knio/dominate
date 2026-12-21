@@ -513,8 +513,8 @@ print(d)
 </html>
 ```
 
-The `document` class accepts `title`, `doctype`, and `request` keyword arguments.
-The default values for these arguments are `Dominate`, `<!DOCTYPE html>`, and `None` respectively.
+By default, `document()` sets `title` to `'Dominate'` and `doctype` to `'<!DOCTYPE html>'`.
+To set attributes on the root `<html>` element, pass them as keyword arguments such as `lang='en'`.
 
 The `document` class also provides helpers to allow you to access the `title`, `head`, and `body` nodes directly.
 
@@ -550,6 +550,31 @@ print(d)
         <h1>Hello, World!</h1>
         <p>This is a paragraph.</p>
     </body>
+</html>
+```
+
+To put a charset declaration before the title, pass `title=None` to skip the default
+`<title>` element. Then add both tags to `head` in the order you want them to appear.
+
+```python
+from dominate import document
+from dominate.tags import meta, title
+
+page = document(title=None, lang='en')
+with page.head:
+    meta(charset='utf-8')
+    title('News & events')
+
+print(page)
+```
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>News &amp; events</title>
+  </head>
+  <body></body>
 </html>
 ```
 

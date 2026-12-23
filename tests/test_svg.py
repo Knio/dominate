@@ -280,3 +280,12 @@ def test_attr_and_dict_use_svg_attribute_names():
     attr(stroke_width=2)
   assert c.render() == '<circle stroke-width="2"></circle>'
   assert circle({'stroke_width': 2}).render() == '<circle stroke-width="2"></circle>'
+
+
+def test_get_uses_svg_attribute_names():
+  thick = circle(stroke_width=2)
+  drawing = svg(thick, circle(stroke_width=1), stroke_width=2)
+  root = div(drawing)
+
+  assert root.get(stroke_width=2) == [drawing, thick]
+  assert root.get(circle, stroke_width=2) == [thick]

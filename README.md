@@ -149,6 +149,9 @@ print(test)
 <div data-employee="101011"></div>
 ```
 
+Attributes are sorted by default. To keep related attributes together in the
+order you supply them, use `div(data_rows=6, data_cols=8, __sort_attributes=False)`.
+
 You can also modify the attributes of tags through a dictionary-like interface:
 
 ```python

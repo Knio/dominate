@@ -86,6 +86,7 @@ class dom_tag(object):
                      # otherwise, text will be escaped() and whitespace may be
                      # modified
   is_inline = False
+  sort_attributes = True
 
 
   def __new__(_cls, *args, **kwargs):
@@ -124,6 +125,7 @@ class dom_tag(object):
     # Does not insert newlines on all children if True (recursive attribute)
     self.is_inline = kwargs.pop('__inline', self.is_inline)
     self.is_pretty = kwargs.pop('__pretty', self.is_pretty)
+    self.sort_attributes = kwargs.pop('__sort_attributes', self.sort_attributes)
 
     #Add child elements
     if args:
@@ -370,7 +372,10 @@ class dom_tag(object):
     sb.append('<')
     sb.append(name)
 
-    for attribute, value in sorted(self.attributes.items()):
+    attributes = self.attributes.items()
+    if self.sort_attributes:
+      attributes = sorted(attributes)
+    for attribute, value in attributes:
       if value is False or value is None:
         continue
       val = unicode(value) if isinstance(value, util.text) and not value.escape else util.escape(unicode(value), True)

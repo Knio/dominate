@@ -34,6 +34,12 @@ def test_clear():
     assert container.children == []
     assert child.parent is None
 
+def test_attribute_order():
+    attrs = dict(id='level-1', cls='map', data_rows=6, data_cols=8)
+
+    assert str(div(**attrs)) == '<div class="map" data-cols="8" data-rows="6" id="level-1"></div>'
+    assert str(div(__sort_attributes=False, **attrs)) == '<div id="level-1" class="map" data-rows="6" data-cols="8"></div>'
+
 def test_set_attribute():
     container = div()
     container.add_raw_string('foo')

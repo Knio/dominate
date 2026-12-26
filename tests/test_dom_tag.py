@@ -1,6 +1,11 @@
+import copy
+import gc
+import threading
+import weakref
 import pytest
 import unittest.mock as mock
 
+from dominate import util
 from dominate.tags import *
 
 
@@ -82,3 +87,95 @@ def test_nested_context():
     <div>C</div>
   </div>
 </div>'''
+
+
+def test_context_cleared_on_exit():
+    with div() as outer:
+        child = p('hello')
+        sibling = util.lazy(lambda lock: 'ok', threading.Lock())
+
+    assert child._ctx is None
+    assert sibling._ctx is None
+
+    outer_ref = weakref.ref(outer)
+    sibling_ref = weakref.ref(sibling)
+    outer.clear()
+    assert copy.deepcopy(child).render() == '<p>hello</p>'
+
+    del outer, sibling
+    gc.collect()
+
+    assert outer_ref() is None
+    assert sibling_ref() is None
+
+
+def test_context_cleared_on_exit_with_exception():
+    child = None
+    with pytest.raises(RuntimeError, match='boom'):
+        with div():
+            child = p('hello')
+            raise RuntimeError('boom')
+
+    assert child._ctx is None
+
+
+def test_decorator_in_context_does_not_copy_enclosing_frame():
+    copies = [0]
+
+    class TrackedTag(div):
+        tagname = 'tracked'
+
+        def __deepcopy__(self, memo):
+            copies[0] += 1
+            memo[id(self)] = self
+            return self
+
+    def build():
+        with div() as outer:
+            TrackedTag()
+            util.lazy(lambda lock: 'ok', threading.Lock())
+
+            @div(cls='row')
+            def row(x):
+                p(x)
+
+            @div(h2('header'), cls='card')
+            def card(x):
+                p(x)
+
+            row('a')
+            row('b')
+            card('c')
+
+        assert copies == [0]
+        assert outer.render() == (
+            '<div>\n'
+            '  <tracked></tracked>\n'
+            '  ok\n'
+            '  <div class="row">\n'
+            '    <p>a</p>\n'
+            '  </div>\n'
+            '  <div class="row">\n'
+            '    <p>b</p>\n'
+            '  </div>\n'
+            '  <div class="card">\n'
+            '    <h2>header</h2>\n'
+            '    <p>c</p>\n'
+            '  </div>\n'
+            '</div>'
+        )
+        return row, card, weakref.ref(outer)
+
+    row, card, outer_ref = build()
+    gc.collect()
+    assert outer_ref() is None
+
+    outside = card('d')
+    assert outside._ctx is None
+    assert outside.render() == (
+        '<div class="card">\n'
+        '  <h2>header</h2>\n'
+        '  <p>d</p>\n'
+        '</div>'
+    )
+    assert row('e')._ctx is None

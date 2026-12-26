@@ -159,6 +159,7 @@ class dom_tag(object):
     stack = dom_tag._with_contexts[thread_id]
     frame = stack.pop()
     for item in frame.items:
+      item._ctx = None
       if item in frame.used: continue
       self.add(item)
     if not stack:
@@ -174,6 +175,7 @@ class dom_tag(object):
     # get added in where it was defined
     if self._ctx:
       self._ctx.used.add(self)
+      self._ctx = None
 
     @wraps(func)
     def f(*args, **kwargs):
@@ -223,6 +225,7 @@ class dom_tag(object):
         stack = dom_tag._with_contexts.get(_get_thread_context(), [])
         for s in stack:
           s.used.add(obj)
+        obj._ctx = None
         self.children.append(obj)
         obj.parent = self
 

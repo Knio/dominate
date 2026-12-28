@@ -429,6 +429,28 @@ print(para)
 <p>Have a look at our <a href="/products">other products</a></p>
 ```
 
+Text nodes render inline by default. To start a new line after a comment when
+pretty-printing, set `is_inline` to `False` on the text node:
+
+```python
+from dominate.tags import comment, div
+from dominate.util import text
+
+with div() as section:
+    comment('Ingredients')
+    text('Salt & pepper').is_inline = False
+
+print(section.render())
+```
+```html
+<div>
+  <!--Ingredients-->
+  Salt &amp; pepper
+</div>
+```
+
+This only affects pretty-printing. It does not insert a `<br>` element.
+
 
 Decorators
 ----------

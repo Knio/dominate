@@ -162,6 +162,13 @@ def test_text():
   assert div(text('<>')).render() == \
     '''<div>&lt;&gt;</div>'''
 
+  # text() already escapes its content, so using it as an attribute
+  # value must not escape it a second time
+  assert div(title=text('A & B')).render() == \
+    '''<div title="A &amp; B"></div>'''
+  assert div(title=text('say "hi"')).render() == \
+    '''<div title="say &quot;hi&quot;"></div>'''
+
 
 def test_raw():
   from dominate.util import raw

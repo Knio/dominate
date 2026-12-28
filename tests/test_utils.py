@@ -8,6 +8,18 @@ def test_context():
   id2 = dominate.dom_tag._get_thread_context()
   assert id1 == id2
 
+
+def test_text_after_comment():
+  with div() as section:
+    comment('Ingredients')
+    node = util.text('Salt & pepper')
+
+  assert section.render() == '<div>\n  <!--Ingredients-->Salt &amp; pepper\n</div>'
+  node.is_inline = False
+  assert section.render() == '<div>\n  <!--Ingredients-->\n  Salt &amp; pepper\n</div>'
+  assert section.render(pretty=False) == '<div><!--Ingredients-->Salt &amp; pepper</div>'
+
+
 def test_include():
   import os
   try:

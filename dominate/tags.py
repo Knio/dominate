@@ -1116,10 +1116,11 @@ class comment(html_tag):
     if has_condition:
       sb.append('[if %s]>' % self.attributes[comment.ATTRIBUTE_CONDITION])
 
-    pretty = self._render_children(sb, indent_level - 1, indent_str, pretty, xhtml)
+    pretty = pretty and self.is_pretty
+    self._render_children(sb, indent_level - 1, indent_str, pretty, xhtml)
 
     # if len(self.children) > 1:
-    if any(isinstance(child, dom_tag) for child in self):
+    if pretty and any(isinstance(child, dom_tag) for child in self):
       sb.append('\n')
       sb.append(indent_str * (indent_level - 1))
 

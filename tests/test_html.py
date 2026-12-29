@@ -302,6 +302,16 @@ def test_comment():
 <![endif]>'''
 
 
+def test_comment_not_pretty():
+  expected = '<!--[if IE 6]><p>Hi</p><![endif]-->'
+  assert comment(p('Hi'), condition='IE 6').render(pretty=False) == expected
+  assert comment(p('Hi'), condition='IE 6', __pretty=False).render() == expected
+
+  # whitespace is significant inside of pre
+  d = pre('a', comment(b('b'), condition='!IE', downlevel='revealed'), 'c')
+  assert d.render() == '<pre>a<![if !IE]><b>b</b><![endif]>c</pre>'
+
+
 def test_boolean_attributes():
   assert input_(type="checkbox", checked=True).render() == \
       '<input checked="checked" type="checkbox">'

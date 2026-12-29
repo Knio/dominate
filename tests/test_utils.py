@@ -36,6 +36,12 @@ def test_unescape():
   assert util.unescape('&amp;&lt;&gt;&#32;') == '&<> '
 
 
+def test_unescape_stray_ampersand():
+  # an ampersand that does not start an entity is just text
+  assert util.unescape('Fish & chips; peas') == 'Fish & chips; peas'
+  assert util.unescape('a=1&b=2 &lt; 3; ok') == 'a=1&b=2 < 3; ok'
+
+
 def test_unescape_edge_cases():
   # Empty input
   assert util.unescape('') == ''

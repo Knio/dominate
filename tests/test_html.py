@@ -309,6 +309,18 @@ def test_boolean_attributes():
       '<input type="checkbox">'
 
 
+@pytest.mark.parametrize('name, rendered', [
+  ('aria_hidden', 'aria-hidden'),
+  ('contenteditable', 'contenteditable'),
+  ('draggable', 'draggable'),
+  ('spellcheck', 'spellcheck'),
+])
+def test_true_for_enumerated_attributes(name, rendered):
+  assert div(**{name: True}).render() == '<div %s="true"></div>' % rendered
+  assert div(**{name: 'false'}).render() == '<div %s="false"></div>' % rendered
+  assert div(**{name: False}).render() == '<div></div>'
+
+
 def test_nested_decorator_2():
   @span
   def foo():

@@ -447,7 +447,7 @@ class dom_tag(object):
 
     # Workaround for dash
     special_prefix = any([attribute.startswith(x) for x in ('data_', 'aria_')])
-    if attribute in set(['http_equiv']) or special_prefix:
+    if attribute in set(['http_equiv', 'accept_charset']) or special_prefix:
       attribute = attribute.replace('_', '-').lower()
 
     # Workaround for colon

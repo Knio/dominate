@@ -238,6 +238,12 @@ def test_attribute_dashes():
   assert div(data_a_b_c='foo', data_page_size='123', aria_foo='bar').render() == expected
 
 
+def test_standard_dashed_attributes():
+  assert meta(http_equiv='refresh').render() == '<meta http-equiv="refresh">'
+  assert form(accept_charset='utf-8').render() == \
+      '<form accept-charset="utf-8"></form>'
+
+
 def test_lazy():
   from dominate import util
   executed = [False]

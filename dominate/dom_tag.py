@@ -87,6 +87,9 @@ class dom_tag(object):
                      # modified
   is_inline = False
 
+  # Enumerated attributes, which take the keyword "true" and not their own name
+  _true_attributes = frozenset(['contenteditable', 'draggable', 'spellcheck'])
+
 
   def __new__(_cls, *args, **kwargs):
     '''
@@ -470,7 +473,11 @@ class dom_tag(object):
     # Check for boolean attributes
     # (i.e. selected=True becomes selected="selected")
     if value is True:
-      value = attribute
+      if attribute.startswith('aria-') or attribute in cls._true_attributes:
+        # Not boolean attributes: these need the literal keyword "true"
+        value = 'true'
+      else:
+        value = attribute
 
     # Ignore `if value is False`: this is filtered out in render()
 

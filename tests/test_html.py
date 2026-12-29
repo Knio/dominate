@@ -275,6 +275,15 @@ def test_lazy_render_empty_string():
   assert util.lazy(lambda: '').render() == ''
 
 
+def test_lazy_render_options():
+  from dominate import util
+  d = div(util.lazy(lambda: ul(li('Hi', br()))))
+  assert d.render(pretty=False, xhtml=True) == \
+      '<div><ul><li>Hi<br /></li></ul></div>'
+  assert d.render(indent='\t') == \
+      '<div>\n\t<ul>\n\t\t<li>Hi<br></li>\n\t</ul>\n</div>'
+
+
 def test_keyword_attributes():
   expected = '<div class="foo" for="bar"></div>'
   assert div(cls='foo', fr='bar').render() == expected

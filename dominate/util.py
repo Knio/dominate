@@ -159,6 +159,8 @@ class lazy(dom_tag):
 
   def _render(self, sb, *a, **kw):
     r = self.func(*self.args, **self.kwargs)
+    if isinstance(r, dom_tag):
+      return r._render(sb, *a, **kw)
     sb.append(str(r))
     return sb
 

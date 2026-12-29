@@ -71,6 +71,18 @@ def test_title():
   <body></body>
 </html>'''
 
+def test_title_special_characters():
+  d = document(title='Q&A <1>')
+  assert d.title == 'Q&A <1>'
+  assert d.title_node.render() == '<title>Q&amp;A &lt;1&gt;</title>'
+
+  # copying a title must not escape it a second time
+  d.title = document(title='&lt; is "less than"').title
+  assert d.title == '&lt; is "less than"'
+  assert d.title_node.render() == \
+      '<title>&amp;lt; is &quot;less than&quot;</title>'
+
+
 def test_containers():
   d = document()
   with d.footer:

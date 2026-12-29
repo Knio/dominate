@@ -21,6 +21,8 @@ Public License along with Dominate.  If not, see
 from .dom_tag  import dom_tag, attr, get_current
 from .dom1core import dom1core
 
+from html import unescape
+
 try:
   basestring = basestring
 except NameError: # py3
@@ -150,7 +152,8 @@ class title(html_tag):
   heading does not have to stand alone when taken out of context.
   '''
   def _get_text(self):
-    return u''.join(self.get(basestring))
+    # Children are stored escaped, so undo that when reading them back
+    return unescape(u''.join(self.get(basestring)))
   def _set_text(self, text):
     self.clear()
     self.add(text)

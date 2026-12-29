@@ -71,13 +71,19 @@ def test_animate_transform():
   '''
   <svg height="120" version="1.1" viewBox="0 0 120 120" width="120" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <polygon points="60,30 90,90, 30,90">
-      <animateTransform attributeName="transform" attributeType="XML" dur="10s" from="0 60 70" repeatCount="indefinite" to="360 60 70" type="rotate">
+      <animateTransform attributeName="transform" attributeType="XML" dur="10s" from="0 60 70" repeatCount="indefinite" to="360 60 70" type="rotate"></animateTransform>
     </polygon>
   </svg>
   '''
   with polygon(points="60,30 90,90, 30,90"):
     animateTransform(attributeName="transform", attributeType="XML", type="rotate", _from="0 60 70",
                        to="360 60 70", dur="10s", repeatCount="indefinite")
+
+
+def test_animate_transform_is_closed():
+  # SVG has no void elements, an unclosed tag would swallow its siblings
+  assert g(animateTransform(attributeName='transform'), rect()).render(pretty=False) == \
+      '<g><animateTransform attributeName="transform"></animateTransform><rect></rect></g>'
 
 
 @output_test

@@ -111,6 +111,23 @@ def test_attributes():
   <body></body>
 </html>'''
 
+def test_positional_children():
+  d = document('foo', '<!DOCTYPE html>', p('one'), [p('two')], 'three')
+  assert d.render(pretty=False) == \
+      '<!DOCTYPE html>\n<html><head><title>foo</title></head>' \
+      '<body><p>one</p><p>two</p>three</body></html>'
+  assert len(d.main) == 3
+
+
+def test_positional_attributes():
+  d = document('foo', None, {'lang': 'en'}, p('one'))
+  assert d.render(pretty=False) == \
+      '<html lang="en"><head><title>foo</title></head>' \
+      '<body><p>one</p></body></html>'
+  assert d.add({'class': 'bar'}) == {'class': 'bar'}
+  assert d['class'] == 'bar'
+
+
 def test_repr():
   d = document(title='foo')
   assert d.__repr__() == '<dominate.document "foo">'

@@ -29,9 +29,10 @@ class document(tags.html):
   tagname = 'html'
   def __init__(self, title='Dominate', doctype='<!DOCTYPE html>', *a, **kw):
     '''
-    Creates a new document instance. Accepts `title` and `doctype`
+    Creates a new document instance. Accepts `title` and `doctype`, followed by
+    any children to add to the <body>.
     '''
-    super(document, self).__init__(*a, **kw)
+    super(document, self).__init__(**kw)
     self.doctype    = doctype
     self.head       = super(document, self).add(tags.head())
     self.body       = super(document, self).add(tags.body())
@@ -42,6 +43,8 @@ class document(tags.html):
       self.main     = util.container()
       self.footer   = util.container()
     self._entry = self.main
+    if a:
+      self.add(*a)
 
   def get_title(self):
     return self.title_node.text
@@ -58,9 +61,15 @@ class document(tags.html):
 
   def add(self, *args):
     '''
-    Adding tags to a document appends them to the <body>.
+    Adding tags to a document appends them to the <body>. Attributes (given as a
+    dict) are set on the <html> tag.
     '''
-    return self._entry.add(*args)
+    for obj in args:
+      if isinstance(obj, dict):
+        super(document, self).add(obj)
+      else:
+        self._entry.add(obj)
+    return args[0] if len(args) == 1 else args
 
   def _render(self, sb, *args, **kwargs):
     '''

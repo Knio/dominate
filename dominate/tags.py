@@ -472,21 +472,21 @@ class em(html_tag):
   '''
   The em element represents stress emphasis of its contents.
   '''
-  pass
+  is_inline = True
 
 
 class strong(html_tag):
   '''
   The strong element represents strong importance for its contents.
   '''
-  pass
+  is_inline = True
 
 
 class small(html_tag):
   '''
   The small element represents side comments such as small print.
   '''
-  pass
+  is_inline = True
 
 
 class s(html_tag):
@@ -494,7 +494,7 @@ class s(html_tag):
   The s element represents contents that are no longer accurate or no longer
   relevant.
   '''
-  pass
+  is_inline = True
 
 
 class cite(html_tag):
@@ -506,14 +506,14 @@ class cite(html_tag):
   quoted or referenced in detail (i.e. a citation), or it can just be a work
   that is mentioned in passing.
   '''
-  pass
+  is_inline = True
 
 
 class q(html_tag):
   '''
   The q element represents some phrasing content quoted from another source.
   '''
-  pass
+  is_inline = True
 
 
 class dfn(html_tag):
@@ -523,7 +523,7 @@ class dfn(html_tag):
   element must also contain the definition(s) for the term given by the dfn
   element.
   '''
-  pass
+  is_inline = True
 
 
 class abbr(html_tag):
@@ -533,7 +533,7 @@ class abbr(html_tag):
   abbreviation. The attribute, if specified, must contain an expansion of the
   abbreviation, and nothing else.
   '''
-  pass
+  is_inline = True
 
 
 class time_(html_tag):
@@ -542,7 +542,7 @@ class time_(html_tag):
   date in the proleptic Gregorian calendar, optionally with a time and a
   time-zone offset.
   '''
-  pass
+  is_inline = True
 _time = time_
 
 
@@ -552,7 +552,7 @@ class code(html_tag):
   element name, a filename, a computer program, or any other string that a
   computer would recognize.
   '''
-  pass
+  is_inline = True
 
 
 class var(html_tag):
@@ -562,7 +562,7 @@ class var(html_tag):
   constant, a function parameter, or just be a term used as a placeholder in
   prose.
   '''
-  pass
+  is_inline = True
 
 
 class samp(html_tag):
@@ -570,7 +570,7 @@ class samp(html_tag):
   The samp element represents (sample) output from a program or computing
   system.
   '''
-  pass
+  is_inline = True
 
 
 class kbd(html_tag):
@@ -578,14 +578,14 @@ class kbd(html_tag):
   The kbd element represents user input (typically keyboard input, although it
   may also be used to represent other input, such as voice commands).
   '''
-  pass
+  is_inline = True
 
 
 class sub(html_tag):
   '''
   The sub element represents a subscript.
   '''
-  pass
+  is_inline = True
 
 
 class sup(html_tag):
@@ -616,7 +616,7 @@ class b(html_tag):
   abstract, product names in a review, actionable words in interactive
   text-driven software, or an article lede.
   '''
-  pass
+  is_inline = True
 
 
 class u(html_tag):
@@ -626,7 +626,7 @@ class u(html_tag):
   being a proper name in Chinese text (a Chinese proper name mark), or
   labeling the text as being misspelt.
   '''
-  pass
+  is_inline = True
 
 
 class mark(html_tag):
@@ -642,7 +642,7 @@ class mark(html_tag):
   document that has been highlighted due to its likely relevance to the user's
   current activity.
   '''
-  pass
+  is_inline = True
 
 
 class ruby(html_tag):
@@ -677,7 +677,7 @@ class bdi(html_tag):
   The bdi element represents a span of text that is to be isolated from its
   surroundings for the purposes of bidirectional text formatting.
   '''
-  pass
+  is_inline = True
 
 
 class bdo(html_tag):
@@ -686,7 +686,7 @@ class bdo(html_tag):
   for its children. It allows authors to override the Unicode bidirectional
   algorithm by explicitly specifying a direction override.
   '''
-  pass
+  is_inline = True
 
 
 class span(html_tag):

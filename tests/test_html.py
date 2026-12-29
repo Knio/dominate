@@ -392,6 +392,20 @@ def test_inline_text_semantics_preserve_adjacent_text(tag, expected):
   assert p('(', tag('some'), ')').render() == expected
 
 
+@pytest.mark.parametrize('tag', [
+  em, strong, small, s, cite, q, dfn, abbr, code, var, samp, kbd, sub, b, u,
+  mark, bdi, bdo,
+])
+def test_text_level_elements_preserve_adjacent_text(tag):
+  name = tag.__name__
+  assert p('(', tag('some'), ')').render() == \
+      '<p>(<%s>some</%s>)</p>' % (name, name)
+
+
+def test_time_preserves_adjacent_text():
+  assert p('(', time_('12:00'), ')').render() == '<p>(<time>12:00</time>)</p>'
+
+
 def test_nested_inline_link_preserves_adjacent_text():
   assert span('(', a('some', href='/'), ')').render() == \
       '<span>(<a href="/">some</a>)</span>'

@@ -86,7 +86,7 @@ def unescape(data):
   '''
   unescapes html entities. the opposite of escape.
   '''
-  cc = re.compile(r'&(?:(?:#(\d+))|([^;]+));')
+  cc = re.compile(r'&(?:(?:#(\d+))|([a-zA-Z][a-zA-Z0-9]*));')
 
   result = []
   m = cc.search(data)
